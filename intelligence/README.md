@@ -1,0 +1,10 @@
+# SPORTIX player intelligence — integration candidate
+This branch extends the existing repository's Integration Lab, NOT the production-connected app 13.1.1. Existing lab navigation and visual tokens are preserved. No production deployment is requested. Run node intelligence/core.test.cjs. The browser demo contains isolated synthetic players and displays no invented measurements for registered players. Review demo is in-memory only; browser role/scope checks are not production security.
+## Internal contract
+core.js validates an internal normalized record: schemaVersion, tenantId, playerId, sessionId, recordId, sessionType, date, source, quality, metrics, evidence {id,startSec,endSec}. It checks scope and rejects conflicting duplicate records, invalid numerators, unknown metrics, and malformed evidence; missing data stays null. Review is pending until an authorized reviewer approves/rejects. Passing aggregation is weighted by attempts. Bounds are proposed sanity limits, not provider specifications or FIFA standards.
+## Production gate
+1. Recover exact connected app source and verify deploy mapping before integrating. Reuse its player registry, authentication, routes and visual tokens; do not overwrite production with lab.
+2. Backend must derive tenant and actor context from verified auth, enforce membership and consent, durable storage with unique tenant/player/session keys, transaction-safe ingest/review and audit history. Do not trust browser context.
+3. Implement vendor adapter only after approved schema, sample files, credentials, contract and mapping; no fabricated endpoints. Normalize and validate evidence quality, units, event definitions and player mapping. No provider screens in customer UI; disclose data provenance and unavailable metrics appropriately.
+4. Bind five player tabs to authorized backend data, approved results only by default, explicit review for pending results. SPORT ID exchange mandatory in deployed customer products but not implemented here.
+5. Test actual vendor footage, server authorization, cross-tenant access, data retention and browser/device behavior before publishing.
