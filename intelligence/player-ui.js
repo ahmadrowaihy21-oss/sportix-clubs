@@ -1,6 +1,6 @@
 /* SPORTIX CLUBS — player-level intelligence preview, no external provider exposed. */
 (() => {
-const C=window.SportixIntelligence, el=document.getElementById;
+const C=window.SportixIntelligence, el=id=>document.getElementById(id);
 const sample=[{id:"demo-08",name:"لاعب تجريبي 08",role:"CM"},{id:"demo-11",name:"لاعب تجريبي 11",role:"RW"}];
 const demo={tenantId:"demo-club",playerIds:sample.map(p=>p.id),demoOnly:true,role:"coach",actorId:"demo-coach"};
 let rows=[];
